@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Offline Feedback Collector</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1 class="app-brand">💬 FEEDBACK</h1>
+                <p class="brand-tagline">Feedback Collector</p>
+            </div>
+
+            <nav class="sidebar-menu">
+                <div class="menu-section">
+                    <h3 class="menu-title">MAIN</h3>
+                    <button class="menu-item active" data-page="dashboard">
+                        <span class="menu-icon">📊</span>
+                        <span class="menu-label">Dashboard</span>
+                    </button>
+                </div>
+
+                <div class="menu-section">
+                    <h3 class="menu-title">OPERATIONS</h3>
+                    <button class="menu-item" data-page="submit">
+                        <span class="menu-icon">✍️</span>
+                        <span class="menu-label">Submit Feedback</span>
+                    </button>
+                    <button class="menu-item" data-page="view">
+                        <span class="menu-icon">👁️</span>
+                        <span class="menu-label">View Responses</span>
+                    </button>
+                </div>
+
+                <div class="menu-section">
+                    <h3 class="menu-title">ANALYTICS</h3>
+                    <button class="menu-item" data-page="statistics">
+                        <span class="menu-icon">📈</span>
+                        <span class="menu-label">Statistics</span>
+                    </button>
+                </div>
+
+                <div class="menu-section">
+                    <h3 class="menu-title">OTHER</h3>
+                    <button class="menu-item" data-page="help">
+                        <span class="menu-icon">❓</span>
+                        <span class="menu-label">Help & Guide</span>
+                    </button>
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-container">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="header-left">
+                    <h2 id="pageTitle">Dashboard</h2>
+                </div>
+                <div class="header-right">
+                    <span id="lastUpdate" class="last-update"></span>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="page-wrapper">
+                <!-- Dashboard Page -->
+                <div id="dashboard" class="page active">
+                    <div class="dashboard-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">💬</div>
+                            <div class="stat-content">
+                                <div class="stat-label">Total Feedback</div>
+                                <div id="statTotal" class="stat-value">0</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">⭐</div>
+                            <div class="stat-content">
+                                <div class="stat-label">Average Rating</div>
+                                <div id="statAverage" class="stat-value">0.0</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">😊</div>
+                            <div class="stat-content">
+                                <div class="stat-label">5-Star Reviews</div>
+                                <div id="stat5Star" class="stat-value">0</div>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">😞</div>
+                            <div class="stat-content">
+                                <div class="stat-label">Low Ratings (1-2)</div>
+                                <div id="statLowStar" class="stat-value">0</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="recent-feedback">
+                        <h3>High Rating Feedback (4-5 ⭐)</h3>
+                        <div id="dashboardList"></div>
+                    </div>
+                </div>
+
+                <!-- Submit Feedback Page -->
+                <div id="submit" class="page">
+                    <div class="page-header">
+                        <h3>Submit Your Feedback</h3>
+                    </div>
+                    <div class="form-card">
+                        <div class="form-group">
+                            <label for="feedbackName">Your Name</label>
+                            <input type="text" id="feedbackName" placeholder="Enter your name" class="form-input" title="Your name">
+                        </div>
+                        <div class="form-group">
+                            <label for="feedbackRating">Rating (1-5 stars)</label>
+                            <div class="rating-selector">
+                                <button class="star-btn" data-rating="1">⭐</button>
+                                <button class="star-btn" data-rating="2">⭐⭐</button>
+                                <button class="star-btn" data-rating="3">⭐⭐⭐</button>
+                                <button class="star-btn" data-rating="4">⭐⭐⭐⭐</button>
+                                <button class="star-btn" data-rating="5">⭐⭐⭐⭐⭐</button>
+                            </div>
+                            <input type="hidden" id="feedbackRating" value="5" title="Your rating">
+                        </div>
+                        <div class="form-group">
+                            <label for="feedbackComment">Comments</label>
+                            <textarea id="feedbackComment" placeholder="Tell us what you think..." class="form-input form-textarea" title="Your feedback" rows="5"></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button class="btn btn-primary" id="submitBtn">Submit Feedback</button>
+                            <button class="btn btn-secondary" id="clearBtn">Clear</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- View Responses Page -->
+                <div id="view" class="page">
+                    <div class="page-header">
+                        <h3>All Feedback Responses</h3>
+                        <div class="header-actions">
+                            <button class="btn btn-secondary" id="exportBtn">📥 Export as TXT</button>
+                        </div>
+                    </div>
+                    <div id="responsesList" class="responses-container"></div>
+                </div>
+
+                <!-- Statistics Page -->
+                <div id="statistics" class="page">
+                    <div class="page-header">
+                        <h3>Feedback Statistics</h3>
+                    </div>
+                    <div class="stats-container">
+                        <div class="stats-card">
+                            <h4>Overall Statistics</h4>
+                            <div class="stat-row">
+                                <span>Total Responses:</span>
+                                <strong id="statsTotal">0</strong>
+                            </div>
+                            <div class="stat-row">
+                                <span>Average Rating:</span>
+                                <strong id="statsAverage">0.00</strong>
+                            </div>
+                            <div class="stat-row">
+                                <span>Highest Rating:</span>
+                                <strong id="statsHighest">N/A</strong>
+                            </div>
+                            <div class="stat-row">
+                                <span>Lowest Rating:</span>
+                                <strong id="statsLowest">N/A</strong>
+                            </div>
+                        </div>
+
+                        <div class="stats-card">
+                            <h4>Rating Distribution</h4>
+                            <div id="ratingDistribution"></div>
+                        </div>
+
+                        <div class="stats-card">
+                            <h4>Satisfaction Breakdown</h4>
+                            <div class="satisfaction-chart">
+                                <div class="chart-bar">
+                                    <span class="bar-label">5 Stars</span>
+                                    <div class="bar-container">
+                                        <div class="bar-fill" id="bar5"></div>
+                                    </div>
+                                    <span class="bar-count" id="count5">0</span>
+                                </div>
+                                <div class="chart-bar">
+                                    <span class="bar-label">4 Stars</span>
+                                    <div class="bar-container">
+                                        <div class="bar-fill" id="bar4"></div>
+                                    </div>
+                                    <span class="bar-count" id="count4">0</span>
+                                </div>
+                                <div class="chart-bar">
+                                    <span class="bar-label">3 Stars</span>
+                                    <div class="bar-container">
+                                        <div class="bar-fill" id="bar3"></div>
+                                    </div>
+                                    <span class="bar-count" id="count3">0</span>
+                                </div>
+                                <div class="chart-bar">
+                                    <span class="bar-label">2 Stars</span>
+                                    <div class="bar-container">
+                                        <div class="bar-fill" id="bar2"></div>
+                                    </div>
+                                    <span class="bar-count" id="count2">0</span>
+                                </div>
+                                <div class="chart-bar">
+                                    <span class="bar-label">1 Star</span>
+                                    <div class="bar-container">
+                                        <div class="bar-fill" id="bar1"></div>
+                                    </div>
+                                    <span class="bar-count" id="count1">0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Help Page -->
+                <div id="help" class="page">
+                    <div class="page-header">
+                        <h3>Help & Guide</h3>
+                    </div>
+                    <div class="help-content">
+                        <div class="help-section">
+                            <h4>About This System</h4>
+                            <p>The Offline Feedback Collector is designed to gather feedback at events, kiosks, or locations without internet connectivity. All data is stored locally and can be exported.</p>
+                        </div>
+                        <div class="help-section">
+                            <h4>How to Use</h4>
+                            <p><strong>1. Submit Feedback:</strong> Click "Submit Feedback" and fill in your name, rating, and comments.</p>
+                            <p><strong>2. View Responses:</strong> See all submitted feedback with names and ratings.</p>
+                            <p><strong>3. View Statistics:</strong> Check analytics like average rating and rating distribution.</p>
+                            <p><strong>4. Export Data:</strong> Download all feedback as a text file (feedback.txt).</p>
+                        </div>
+                        <div class="help-section">
+                            <h4>Rating Scale</h4>
+                            <p>⭐ = Very Dissatisfied | ⭐⭐ = Dissatisfied | ⭐⭐⭐ = Neutral | ⭐⭐⭐⭐ = Satisfied | ⭐⭐⭐⭐⭐ = Very Satisfied</p>
+                        </div>
+                        <div class="help-section">
+                            <h4>Data Storage</h4>
+                            <p>Feedback is automatically saved to your local device. Data persists even after closing the browser. All feedback is also exported to feedback.txt for backup.</p>
+                        </div>
+                        <div class="help-section">
+                            <h4>Tips</h4>
+                            <p>• Use at events, conferences, or kiosks for real-time feedback collection</p>
+                            <p>• Periodically export and review feedback</p>
+                            <p>• Use statistics to identify trends and improvement areas</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="notification" class="notification"></div>
+    <script src="js/app.js"></script>
+</body>
+</html>
